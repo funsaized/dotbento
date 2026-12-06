@@ -103,13 +103,12 @@ from the **New Profile** menu, and select the generated file. See the
 
 ## Pi
 
-`pi/AGENTS.md`, the review/planning/handoff templates in `pi/prompts`, the
-`plan-review-adversarial` skill, and `pi/pinata.json` (per-role models for
-[pinata](https://github.com/funsaized/pinata) subagents) are linked into
-`~/.pi/agent` (or `PI_CODING_AGENT_DIR`). `pi/settings.json` is merged into the machine's settings
-with a backup when changes are needed; it enables codemode by default while
-preserving the machine's theme, packages, device identity, and unrelated
-preferences. Authentication and sessions are never copied into this repository.
+`pi/AGENTS.md`, the review/planning/handoff templates in `pi/prompts`, and the
+`plan-review-adversarial` skill are linked into `~/.pi/agent` (or `PI_CODING_AGENT_DIR`).
+The installer merges `pi/settings.json` and `pi/pinata.json` into machine-local
+files and backs up changes. Pi enables codemode by default. The merge preserves
+unrelated settings, including Pi's theme, packages, and device identity and
+[Piñata](https://github.com/funsaized/pinata) settings for local tools and providers.
 
 The model cycle contains OpenAI GPT-6 Luna at xhigh (default), GPT-6.2 Astra at
 medium, GPT-6.2 Sol at low, and DeepSeek V4.1 Flash at max. DeepSeek's API
@@ -150,9 +149,18 @@ remains managed by Herdr, not Dotbento.
 
 ### Web access and Tavily credentials
 
+On Omarchy, Pi uses the bundled `web_search` and `web_fetch` when available.
+The installer disables search in `pi-web-access` and keeps its content tools.
+It also migrates an existing Piñata `webExtension` pointing at Dotbento's
+`pi-web-access` checkout so workers use Omarchy for `web_search` and keep
+`web_enable`, `fetch_content`, and `get_search_content` from `pi-web-access`.
+Omarchy defaults to keyless Exa. To use Tavily, supply `TAVILY_API_KEY` in the
+environment where Pi runs. Restart Pi and start fresh Piñata workers after migration.
+
+On macOS, `pi-web-access` provides both search and content tools.
 `pi/web-search.json` contains **no key**. The installer merges it into a private
-machine-local file, not a symlink. Search is restricted to Tavily; page fetching
-uses direct HTTP, with browser cookies and hosted extraction fallbacks disabled.
+machine-local file. Its search policy selects Tavily. Its page fetching uses
+direct HTTP, with browser cookies and hosted extraction fallbacks disabled.
 Curator UI, summary generation by default, source-check tooling, and video
 features are disabled to keep the initial setup small.
 
@@ -170,8 +178,8 @@ resolver. Never put the actual key in `pi/web-search.json`, shell commands saved
 in history, or repository files. Installation preserves local credentials;
 config and backup files are restricted to mode `0600`.
 
-Run `/reload` after installation or config changes. A Tavily search will fail
-until a key is available; it will not silently switch to another search provider.
+Restart Pi after installation or config changes. When `pi-web-access` supplies
+search, it needs a Tavily key and uses Tavily exclusively.
 
 ## macOS shell
 

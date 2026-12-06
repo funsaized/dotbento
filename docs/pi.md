@@ -87,12 +87,16 @@ Ponytail is installed through Pi's native package manager, pinned to the reviewe
 Package installation remains opt-in
 through `--packages`, or the explicit commands in the root README.
 
-pi-web-access adds search, page fetching, and retrieval of stored results. Search
-is explicitly limited to Tavily, rather than inheriting the package's broad
-fallback chain. The default workflow returns results without a generated summary
-or curator browser. Source-check tooling, curator commands, browser cookies,
-YouTube, and local-video features are initially disabled. Page extraction uses
-direct HTTP only, without handing URLs to hosted extraction services.
+On Omarchy, the bundled extension provides `web_search` and `web_fetch` when
+available. `pi-web-access` continues to provide its content tools. Existing
+Piñata setups using Dotbento's `pi-web-access` checkout are migrated to two
+providers with the same tool names. Piñata workers load their own providers, so
+restart Pi and start fresh workers to pick up the change.
+
+On macOS, `pi-web-access` also provides search, with Tavily as its sole search
+provider. The default workflow returns results without a generated summary or
+curator browser. Source checking, curator commands, browser cookies, YouTube,
+and local-video features are initially disabled. Page extraction uses direct HTTP.
 
 Pi Atelier 0.13.0 adds a model/status rail and live activity sidebar, opened with
 `/atelier` or F6. Dotbento installs the pinned npm release through `--packages`;

@@ -191,10 +191,32 @@ if selected pi; then
   link pi/prompts/implement-plan.md "$PI_AGENT_DIR/prompts/implement-plan.md"
   link pi/prompts/plan-review-adversarial.md "$PI_AGENT_DIR/prompts/plan-review-adversarial.md"
   link pi/skills/plan-review-adversarial "$PI_AGENT_DIR/skills/plan-review-adversarial"
-  link pi/pinata.json "$PI_AGENT_DIR/pinata.json"
   pi_settings_args=("$REPO/pi/settings.json" "$PI_AGENT_DIR/settings.json" "$STAMP")
   (( DRY )) && pi_settings_args+=(--dry-run)
   python3 "$REPO/scripts/configure-pi.py" "${pi_settings_args[@]}"
+
+  bundled_web_search=
+  if [[ $PLATFORM == omarchy ]]; then
+    omarchy_pi_package="${OMARCHY_PATH:-/usr/share/omarchy}/default/agents/pi"
+    omarchy_pi_link="$PI_AGENT_DIR/extensions/omarchy"
+    if [[ -f $omarchy_pi_link/package.json && -f $omarchy_pi_link/extensions/web-search.ts ]]; then
+      bundled_web_search="$omarchy_pi_link/extensions/web-search.ts"
+    elif [[ ! -e $omarchy_pi_link && ! -L $omarchy_pi_link &&
+            -f $omarchy_pi_package/package.json && -f $omarchy_pi_package/extensions/web-search.ts ]]; then
+      bundled_web_search="$omarchy_pi_link/extensions/web-search.ts"
+      if (( DRY )); then
+        printf '  would link %s -> %s\n' "$omarchy_pi_link" "$omarchy_pi_package"
+      else
+        mkdir -p "${omarchy_pi_link%/*}"
+        ln -s "$omarchy_pi_package" "$omarchy_pi_link"
+        ok "linked $omarchy_pi_link"
+      fi
+    else
+      warn "Omarchy's bundled Pi web search is unavailable for $PI_AGENT_DIR; keeping pi-web-access search settings."
+    fi
+    [[ -z $bundled_web_search ]] || ok "using Omarchy's bundled Pi search; pi-web-access provides content tools"
+  fi
+
   # Match pi-web-access's config discovery, which differs from Pi's own paths.
   if [[ -n ${PI_CODING_AGENT_DIR:-} ]]; then
     web_search_dir="$PI_CODING_AGENT_DIR"
@@ -210,8 +232,15 @@ if selected pi; then
   fi
   web_search_args=("$REPO/pi/web-search.json" "$web_search_dir/web-search.json" "$STAMP")
   (( DRY )) && web_search_args+=(--dry-run)
+  [[ -z $bundled_web_search ]] || web_search_args+=(--disable-web-access-search)
   python3 "$REPO/scripts/configure-pi.py" "${web_search_args[@]}"
 
+  pinata_args=("$REPO/pi/pinata.json" "$PI_AGENT_DIR/pinata.json" "$STAMP")
+  (( DRY )) && pinata_args+=(--dry-run)
+  if [[ -n $bundled_web_search ]]; then
+    pinata_args+=(--pinata-web-providers "$bundled_web_search" "$PI_AGENT_DIR/git/github.com/nicobailon/pi-web-access/index.ts")
+  fi
+  python3 "$REPO/scripts/configure-pi.py" "${pinata_args[@]}"
 fi
 if [[ $PLATFORM == macos ]]; then
   if [[ $ONLY == all ]]; then

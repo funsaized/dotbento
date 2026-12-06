@@ -87,6 +87,56 @@ class ConfigurePiTests(unittest.TestCase):
             self.assertEqual(destination.read_text(), "not json")
             self.assertFalse(destination.with_name("settings.json.bak-invalid").exists())
 
+    def test_omarchy_disables_only_addon_search(self):
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "web-search.json"
+            destination.write_text(json.dumps({
+                "tavilyApiKey": "test-only-placeholder",
+                "tools": {"webSearch": {"enabled": True}, "fetchContent": {"enabled": True}},
+            }))
+            MODULE.configure(
+                DEFAULTS.with_name("web-search.json"), destination, "omarchy",
+                disable_web_access_search=True,
+            )
+            merged = json.loads(destination.read_text())
+            self.assertFalse(merged["tools"]["webSearch"]["enabled"])
+            self.assertTrue(merged["tools"]["fetchContent"]["enabled"])
+            self.assertEqual(merged["tavilyApiKey"], "test-only-placeholder")
+
+    def test_pinata_migrates_web_provider_without_editing_symlink_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bundled_search, web_access = root / "web-search.ts", root / "index.ts"
+            local = root / "local-pinata.json"
+            original = {
+                "backend": "process",
+                "webExtension": str(web_access),
+                "toolProviders": {"local": {"extension": "local.ts", "tools": ["local_tool"]}},
+            }
+            local.write_text(json.dumps(original))
+            destination = root / "pinata.json"
+            destination.symlink_to(local)
+            for stamp in ("first", "second"):
+                MODULE.configure(
+                    DEFAULTS.with_name("pinata.json"), destination, stamp,
+                    pinata_web_providers=(bundled_search, web_access),
+                )
+            self.assertFalse(destination.is_symlink())
+            self.assertEqual(json.loads(local.read_text()), original)
+            merged = json.loads(destination.read_text())
+            self.assertNotIn("webExtension", merged)
+            self.assertEqual(merged["backend"], original["backend"])
+            providers = merged["toolProviders"]
+            self.assertEqual(providers["local"], original["toolProviders"]["local"])
+            self.assertEqual(providers["omarchy-web-search"], {
+                "extension": str(bundled_search), "tools": ["web_search"],
+            })
+            self.assertEqual(providers["pi-web-access"], {
+                "extension": str(web_access),
+                "tools": ["web_enable", "fetch_content", "get_search_content"],
+            })
+            self.assertFalse(destination.with_name("pinata.json.bak-second").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
