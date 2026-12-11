@@ -110,7 +110,7 @@ files and backs up changes. Pi enables codemode by default. The merge preserves
 unrelated settings, including Pi's theme, packages, and device identity and
 [Piñata](https://github.com/funsaized/pinata) settings for local tools and providers.
 
-The model cycle contains OpenAI GPT-6 Luna at xhigh (default), GPT-6.2 Astra at
+The model cycle contains OpenAI GPT-6 Luna at xhigh (default), GPT-6.3 Astra at
 medium, GPT-6.2 Sol at low, and DeepSeek V4.1 Flash at max. DeepSeek's API
 identifier is `deepseek-flash`.
 Per-model compaction reserves are 72k tokens for the OpenAI models and 600k
