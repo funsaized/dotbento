@@ -191,9 +191,11 @@ if selected pi; then
   link pi/prompts/implement-plan.md "$PI_AGENT_DIR/prompts/implement-plan.md"
   link pi/prompts/plan-review-adversarial.md "$PI_AGENT_DIR/prompts/plan-review-adversarial.md"
   link pi/skills/plan-review-adversarial "$PI_AGENT_DIR/skills/plan-review-adversarial"
-  pi_settings_args=("$REPO/pi/settings.json" "$PI_AGENT_DIR/settings.json" "$STAMP")
-  (( DRY )) && pi_settings_args+=(--dry-run)
-  python3 "$REPO/scripts/configure-pi.py" "${pi_settings_args[@]}"
+  for config in models.json settings.json; do
+    pi_settings_args=("$REPO/pi/$config" "$PI_AGENT_DIR/$config" "$STAMP")
+    (( DRY )) && pi_settings_args+=(--dry-run)
+    python3 "$REPO/scripts/configure-pi.py" "${pi_settings_args[@]}"
+  done
 
   bundled_web_search=
   if [[ $PLATFORM == omarchy ]]; then

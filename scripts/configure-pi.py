@@ -13,6 +13,12 @@ def merge_defaults(current: dict, defaults: dict) -> dict:
     for key, value in defaults.items():
         if isinstance(value, dict) and isinstance(current.get(key), dict):
             merged[key] = merge_defaults(current[key], value)
+        elif key == "models" and isinstance(value, list) and isinstance(current.get(key), list):
+            models = {model["id"]: model for model in current[key]}
+            for model in value:
+                model_id = model["id"]
+                models[model_id] = merge_defaults(models.get(model_id, {}), model)
+            merged[key] = list(models.values())
         else:
             merged[key] = value
     return merged

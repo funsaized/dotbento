@@ -39,11 +39,26 @@ class ConfigurePiTests(unittest.TestCase):
             self.assertEqual(merged["modelThinkingLevels"]["deepseek/deepseek-flash"], "max")
             self.assertIn("openai/gpt-6.2-astra:medium", merged["enabledModels"])
             self.assertIn("deepseek/deepseek-flash:max", merged["enabledModels"])
-            self.assertEqual(len(merged["enabledModels"]), 4)
+            self.assertIn("openai-codex/gpt-6.3-astra:medium", merged["enabledModels"])
+            self.assertEqual(len(merged["enabledModels"]), 5)
             backup = destination.with_name("settings.json.bak-first")
             self.assertEqual(json.loads(backup.read_text()), original)
             MODULE.configure(DEFAULTS, destination, "second")
             self.assertFalse(destination.with_name("settings.json.bak-second").exists())
+
+    def test_models_merge_by_id_and_preserve_local_options(self):
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "models.json"
+            models = [{"id": "local"}, {"id": "gpt-6.3-astra", "maxTokens": 1, "cost": {"input": 2}}]
+            destination.write_text(json.dumps({"providers": {"openai-codex": {"models": models}}}))
+            for stamp in ("first", "second"):
+                MODULE.configure(DEFAULTS.with_name("models.json"), destination, stamp)
+            merged = json.loads(destination.read_text())["providers"]["openai-codex"]["models"]
+            self.assertEqual(len(merged), 2)
+            self.assertEqual(merged[0], models[0])
+            self.assertEqual(merged[1]["cost"], models[1]["cost"])
+            self.assertEqual(merged[1]["maxTokens"], 128000)
+            self.assertFalse(destination.with_name("models.json.bak-second").exists())
 
     def test_dry_run_leaves_existing_and_missing_settings_untouched(self):
         with tempfile.TemporaryDirectory() as directory:

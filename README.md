@@ -105,13 +105,13 @@ from the **New Profile** menu, and select the generated file. See the
 
 `pi/AGENTS.md`, the review/planning/handoff templates in `pi/prompts`, and the
 `plan-review-adversarial` skill are linked into `~/.pi/agent` (or `PI_CODING_AGENT_DIR`).
-The installer merges `pi/settings.json` and `pi/pinata.json` into machine-local
-files and backs up changes. Pi enables codemode by default. The merge preserves
+The installer merges `pi/models.json`, `pi/settings.json`, and `pi/pinata.json` into
+machine-local files and backs up changes. Pi enables codemode by default. The merge preserves
 unrelated settings, including Pi's theme, packages, and device identity and
 [Piñata](https://github.com/funsaized/pinata) settings for local tools and providers.
 
-The model cycle contains OpenAI GPT-6 Luna at xhigh (default), GPT-6.2 Astra at
-medium, GPT-6.2 Sol at low, and DeepSeek V4.1 Flash at max. DeepSeek's API
+The model cycle contains OpenAI GPT-6 Luna at xhigh (default), GPT-6.3 Astra via
+Codex and GPT-6.2 Astra at medium, GPT-6.2 Sol at low, and DeepSeek V4.1 Flash at max. DeepSeek's API
 identifier is `deepseek-flash`.
 Per-model compaction reserves are 72k tokens for the OpenAI models and 600k
 for DeepSeek; the compaction threshold depends on each model’s catalog window. Cache-miss notices are
