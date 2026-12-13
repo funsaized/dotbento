@@ -111,7 +111,7 @@ unrelated settings, including Pi's theme, packages, and device identity and
 [Piñata](https://github.com/funsaized/pinata) settings for local tools and providers.
 
 The model cycle starts with OpenAI GPT-6 Luna at xhigh. It includes GPT-6.3
-Astra (Codex and Codex Fast) and GPT-6.2 Astra at medium, GPT-6.2 Sol (OpenAI
+Astra (Codex and Codex Fast) at medium, GPT-6.2 Sol (OpenAI
 and Codex Ultrafast) at low, and DeepSeek V4.1 Flash (`deepseek-flash`) at max.
 Pi 1.10.0 includes standard Codex Astra 6.3. For Fast and Ultrafast, install
 `pi install npm:pi-openai-codex-fast` and sign in to OpenAI Codex with `/login`.

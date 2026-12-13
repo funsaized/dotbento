@@ -7,7 +7,6 @@
     "openai/gpt-6-luna": "xhigh",
     "openai-codex/gpt-6.3-astra": "medium",
     "openai-codex-fast/gpt-6.3-astra": "medium",
-    "openai/gpt-6.2-astra": "medium",
     "openai/gpt-6.2-sol": "low",
     "openai-codex-ultrafast/gpt-6.2-sol": "low",
     "deepseek/deepseek-flash": "max"
@@ -16,7 +15,6 @@
     "openai/gpt-6-luna:xhigh",
     "openai-codex/gpt-6.3-astra:medium",
     "openai-codex-fast/gpt-6.3-astra:medium",
-    "openai/gpt-6.2-astra:medium",
     "openai/gpt-6.2-sol:low",
     "openai-codex-ultrafast/gpt-6.2-sol:low",
     "deepseek/deepseek-flash:max"
@@ -34,9 +32,6 @@
         "reserveTokens": 72000
       },
       "openai-codex-fast/gpt-6.3-astra": {
-        "reserveTokens": 72000
-      },
-      "openai/gpt-6.2-astra": {
         "reserveTokens": 72000
       },
       "openai/gpt-6.2-sol": {
