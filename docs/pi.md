@@ -8,9 +8,8 @@ requirements.
 
 The scoped cycle contains GPT-6 Luna at xhigh, GPT-6.3 and GPT-6.2 Astra
 at medium, GPT-6.2 Sol at low, and DeepSeek V4.1 Flash at max. Luna is the startup
-default. Pi loads `openai-codex/gpt-6.3-astra` from `pi/models.json` using the
-built-in Codex provider. Sign in to OpenAI Codex with `/login` to see it.
-The installer merges custom models by ID within each provider.
+default. Pi 1.10.0 includes `openai-codex/gpt-6.3-astra` in its built-in
+catalog. Sign in to OpenAI Codex with `/login` to see it in the picker.
 DeepSeek's direct API calls V4.1 Flash `deepseek-flash`.
 Thinking levels are set both per model and in cycle entries so a model change
 does not accidentally carry Luna's xhigh setting into lighter work.

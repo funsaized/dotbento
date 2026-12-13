@@ -105,7 +105,7 @@ from the **New Profile** menu, and select the generated file. See the
 
 `pi/AGENTS.md`, the review/planning/handoff templates in `pi/prompts`, and the
 `plan-review-adversarial` skill are linked into `~/.pi/agent` (or `PI_CODING_AGENT_DIR`).
-The installer merges `pi/models.json`, `pi/settings.json`, and `pi/pinata.json` into
+The installer merges `pi/settings.json` and `pi/pinata.json` into
 machine-local files and backs up changes. Pi enables codemode by default. The merge preserves
 unrelated settings, including Pi's theme, packages, and device identity and
 [Piñata](https://github.com/funsaized/pinata) settings for local tools and providers.
