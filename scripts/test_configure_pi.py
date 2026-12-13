@@ -40,7 +40,14 @@ class ConfigurePiTests(unittest.TestCase):
             self.assertIn("openai/gpt-6.2-astra:medium", merged["enabledModels"])
             self.assertIn("deepseek/deepseek-flash:max", merged["enabledModels"])
             self.assertIn("openai-codex/gpt-6.3-astra:medium", merged["enabledModels"])
-            self.assertEqual(len(merged["enabledModels"]), 5)
+            for model, level in (
+                ("openai-codex-fast/gpt-6.3-astra", "medium"),
+                ("openai-codex-ultrafast/gpt-6.2-sol", "low"),
+            ):
+                self.assertIn(f"{model}:{level}", merged["enabledModels"])
+                self.assertEqual(merged["modelThinkingLevels"][model], level)
+                self.assertEqual(merged["compaction"]["modelOverrides"][model]["reserveTokens"], 72000)
+            self.assertEqual(len(merged["enabledModels"]), 7)
             backup = destination.with_name("settings.json.bak-first")
             self.assertEqual(json.loads(backup.read_text()), original)
             MODULE.configure(DEFAULTS, destination, "second")

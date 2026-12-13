@@ -110,9 +110,11 @@ machine-local files and backs up changes. Pi enables codemode by default. The me
 unrelated settings, including Pi's theme, packages, and device identity and
 [Piñata](https://github.com/funsaized/pinata) settings for local tools and providers.
 
-The model cycle contains OpenAI GPT-6 Luna at xhigh (default), GPT-6.3 Astra via
-Codex and GPT-6.2 Astra at medium, GPT-6.2 Sol at low, and DeepSeek V4.1 Flash at max. DeepSeek's API
-identifier is `deepseek-flash`.
+The model cycle starts with OpenAI GPT-6 Luna at xhigh. It includes GPT-6.3
+Astra (Codex and Codex Fast) and GPT-6.2 Astra at medium, GPT-6.2 Sol (OpenAI
+and Codex Ultrafast) at low, and DeepSeek V4.1 Flash (`deepseek-flash`) at max.
+Pi 1.10.0 includes standard Codex Astra 6.3. For Fast and Ultrafast, install
+`pi install npm:pi-openai-codex-fast` and sign in to OpenAI Codex with `/login`.
 Per-model compaction reserves are 72k tokens for the OpenAI models and 600k
 for DeepSeek; the compaction threshold depends on each model’s catalog window. Cache-miss notices are
 enabled. See [context management](docs/pi.md#context-management) for the retained

@@ -6,11 +6,11 @@ requirements.
 
 ## Model selection is explicit
 
-The scoped cycle contains GPT-6 Luna at xhigh, GPT-6.3 and GPT-6.2 Astra
-at medium, GPT-6.2 Sol at low, and DeepSeek V4.1 Flash at max. Luna is the startup
-default. Pi 1.10.0 includes `openai-codex/gpt-6.3-astra` in its built-in
-catalog. Sign in to OpenAI Codex with `/login` to see it in the picker.
-DeepSeek's direct API calls V4.1 Flash `deepseek-flash`.
+The model cycle starts with OpenAI GPT-6 Luna at xhigh. It includes GPT-6.3
+Astra (Codex and Codex Fast) and GPT-6.2 Astra at medium, GPT-6.2 Sol (OpenAI
+and Codex Ultrafast) at low, and DeepSeek V4.1 Flash (`deepseek-flash`) at max.
+Pi 1.10.0 includes standard Codex Astra 6.3. For Fast and Ultrafast, install
+`pi install npm:pi-openai-codex-fast` and sign in to OpenAI Codex with `/login`.
 Thinking levels are set both per model and in cycle entries so a model change
 does not accidentally carry Luna's xhigh setting into lighter work.
 
@@ -29,8 +29,8 @@ without summarization. The selected models override those budgets:
 | Models | Pi catalog context window | Reserved tokens | Compaction above | Recent tokens kept |
 |---|---:|---:|---:|---:|
 | GPT-6 Luna | 272,000 | 72,000 | 200,000 | 32,000 |
-| GPT-6.3 Astra (Codex) | 272,000 | 72,000 | 200,000 | 32,000 |
-| GPT-6.2 Astra and Sol | Check Pi catalog | 72,000 | Catalog window minus 72,000 | 32,000 |
+| GPT-6.3 Astra (Codex and Fast) | 272,000 | 72,000 | 200,000 | 32,000 |
+| GPT-6.2 Astra and Sol (including Ultrafast Sol) | Check Pi catalog | 72,000 | Catalog window minus 72,000 | 32,000 |
 | DeepSeek V4.1 Flash | 1,000,000 | 600,000 | 400,000 | 48,000 |
 
 These are starting points for coding sessions, not model capability limits.
